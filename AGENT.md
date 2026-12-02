@@ -20,6 +20,11 @@ understand every part of it.
   material unnecessarily. But never assume a concept is understood just because
   it was used before: if in doubt, re-explain briefly or ask.
 
+### Project purpose
+
+Mailroom is a command-line tool for one newsletter: [Epatchy.com]. It reads the
+subscribers, checks an issue, and sends it to a practice mail server.
+
 ## 2. Learning methodology: PRIMM-AI+ (from the book)
 
 Follow the method **as the book documents it**. Do not invent your own
