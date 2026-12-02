@@ -1,11 +1,15 @@
 # Mailroom
 
-Mailroom is a Python project built step by step as a hands-on way to learn
+Mailroom is a command-line tool for one newsletter: [Epatchy.com](https://epatchy.com).
+It reads the subscribers, checks an issue, and sends it to a practice mail
+server.
+
+It is also a Python project built step by step as a hands-on way to learn
 programming fundamentals and professional software engineering practices.
 
 > **Status:** early setup. The program currently only prints a greeting.
-> What Mailroom will actually do has not been decided yet; this README will be
-> updated as the project takes shape.
+> The features above are the goal; this README will be updated as each one is
+> built.
 
 ## Requirements
 
