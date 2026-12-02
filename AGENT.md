@@ -122,6 +122,10 @@ Work in small, reviewable steps. Never build the whole app in one operation.
 - Review changes for sensitive data before every commit.
 - If a possible secret is found, stop and explain before continuing.
 - This repository is public. Anything committed is visible to everyone.
+- `data/subscribers.csv` is committed on purpose because it is **fake practice
+  data** (24 made-up people, all `@example.com`). Real subscriber data must
+  never be committed: keep it outside the repo or in an ignored folder, and
+  check every new row for real names or real email domains before committing.
 - Commit in small meaningful steps with clear messages.
 - Never claim a push or publish succeeded unless it was verified.
 - Confirm with the owner before any outward-facing or hard-to-reverse action
