@@ -36,6 +36,16 @@ Rules for this log:
   something that does not exist yet. It is harmless, and it goes away as soon
   as we add the first test.
 
+## 3. Modify step: print("Hi")
+- **Command / change:** change `main()` in `src/mailroom/__init__.py` to
+  `print("Hi")`, then run `uv run python -m mailroom`
+- **Agent's prediction:** it prints `Hi`, and `__main__.py` needs no change,
+  because it only calls `main()` and never contains the text.
+- **Actual result:** `Hi`. `__main__.py` was not touched.
+- **Match?** yes
+- **What it shows:** `__main__.py` only starts the program. The text lives in
+  `main()`, so changing one line in one place changed the output.
+
 ## 2. Reading the CSV (pending)
 - **Command / change:** read `data/subscribers.csv` with Python's `csv` module
 - **Agent's prediction:** _(to be written before the code is run)_

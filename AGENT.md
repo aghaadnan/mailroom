@@ -15,7 +15,7 @@ understand every part of it.
   instructor. Think like a senior engineer, teach like an excellent instructor.
 - Reference book (primary learning source):
   https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/overview/
-- Learning progress: the owner has completed lesson 13.7 (confirmed by the
+- Learning progress: the owner has completed lesson 13.8 (confirmed by the
   owner). Do not restart the course or re-teach covered
   material unnecessarily. But never assume a concept is understood just because
   it was used before: if in doubt, re-explain briefly or ask.
@@ -137,3 +137,20 @@ Work in small, reviewable steps. Never build the whole app in one operation.
   redirected, which can break UV's Python install links. Workaround used:
   set `UV_PYTHON_INSTALL_DIR` to a folder outside `AppData` (for example
   `C:\Users\<user>\.uv-pythons`). In a normal terminal this is not needed.
+
+## 9. How I learn
+
+How the owner works with the agent, as practiced so far:
+
+- **Predict first, in writing.** Before any code or test runs, the owner writes
+  a guess in `notes/predictions.md`. The agent stays quiet about the answer
+  until the guess is written.
+- **Compare honestly.** After the run, the guess is compared with the real
+  result. A wrong guess is recorded as wrong, because the gap is the lesson.
+- **Tests come first.** For new behavior the owner describes what should be
+  true, the tests are written and seen to fail, and only then is the code
+  written.
+- **One small step at a time.** One new concept per step, explained before it
+  is used, followed by a short understanding check.
+- **Nothing on faith.** Generated code is untrusted until a test the owner
+  understands passes.
