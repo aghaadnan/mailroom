@@ -7,7 +7,8 @@ server.
 It is also a Python project built step by step as a hands-on way to learn
 programming fundamentals and professional software engineering practices.
 
-> **Status:** early setup. The program currently only prints a greeting.
+> **Status:** early development. Mailroom can read a subscriber CSV file and
+> print a count report. Checking an issue and sending it are not built yet.
 > The features above are the goal; this README will be updated as each one is
 > built.
 
@@ -29,15 +30,33 @@ listed in `pyproject.toml` / `uv.lock`.
 
 ## Usage
 
+Print the subscriber count report for the practice list
+(`data/subscribers.csv`):
+
 ```powershell
 uv run python -m mailroom
+```
+
+Example output:
+
+```
+Total: 24
+sports-teams: 8
+first-responders: 8
+brands-local-business: 8
+```
+
+To count a different CSV file, pass its path. The file needs a `group` column:
+
+```powershell
+uv run python -m mailroom path\to\other.csv
 ```
 
 ## Development
 
 | Task | Command |
 |---|---|
-| Run tests | `uv run pytest` |
+| Run tests | `uv run pytest tests/check.py` |
 | Check style and likely bugs | `uv run ruff check` |
 | Format code | `uv run ruff format` |
 | Check types | `uv run pyright` |
@@ -46,7 +65,9 @@ uv run python -m mailroom
 
 ```
 src/mailroom/   the application code
-tests/          automated tests
+tests/          automated tests (check.py)
+data/           fake practice subscriber list (not real people)
+notes/          prediction logs for the PRIMM-AI+ practice
 pyproject.toml  project metadata and tool settings
 AGENT.md        persistent rules for AI agents working on this project
 CLAUDE.md       imports AGENT.md for Claude Code

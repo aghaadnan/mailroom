@@ -88,3 +88,98 @@ pyright reported 0 errors.
   `sports-teams`.
 - Writing the tests first meant we knew what "correct" looked like before
   writing any code.
+
+## 2026-12-03: `tests/check.py` with `count_by_group` tests, before implementation
+
+**Command run:** `uv run pytest tests/check.py`
+
+**My prediction:** The tests will fail because `count_by_group` doesn't exist
+yet. The error will say the function is not defined.
+
+**Actual result:**
+
+```
+collected 0 items / 1 error
+ERROR collecting tests/check.py
+E   ImportError: cannot import name 'count_by_group' from 'mailroom.subscribers'
+1 error in 0.32s
+```
+
+**Match?** Mostly. The reason was right: `count_by_group` doesn't exist yet.
+But the message is an `ImportError` ("cannot import name"), not "not defined",
+and again no test ran, because the import on line 9 broke while loading.
+
+**What I learned:**
+- "Not defined" (`NameError`) happens when code uses a name that was never
+  created. `ImportError` happens one step earlier, when we ask another module
+  for a name it does not have.
+- All 6 tests, including the 3 old ones that were passing, are blocked until
+  the import works. One missing name in the import line stops the whole file.
+
+## 2026-12-03: `tests/check.py` after adding `count_by_group`
+
+**Command run:** `uv run pytest tests/check.py`
+
+**My prediction:** All 6 tests will pass, because the function will count
+correctly.
+
+**Actual result:** `6 passed in 0.08s`. Ruff check and format passed, and
+pyright reported 0 errors.
+
+**Match?** Yes.
+
+**What I learned:**
+- Once the missing function existed, the import worked and all 6 tests ran
+  and passed, including the 3 old ones.
+- `counts.get(group, 0) + 1` is how the function counts: look up the current
+  count, using 0 if the group has not been seen yet, then add one.
+
+## 2026-12-03: `tests/check.py` with report and `main` tests, before implementation
+
+**Command run:** `uv run pytest tests/check.py`
+
+**My prediction:** They will all fail because `format_report` doesn't exist yet.
+
+**Actual result:**
+
+```
+collected 0 items / 1 error
+ERROR collecting tests/check.py
+E   ImportError: cannot import name 'format_report' from 'mailroom.subscribers'
+1 error in 0.31s
+```
+
+**Match?** Mostly. The reason was right: `format_report` doesn't exist yet. But
+the tests did not "fail". None of them ran (0 collected), because the import
+on line 12 broke while pytest was loading the file. Same pattern as the last
+two times.
+
+**What I learned:**
+- With a missing name in the import line, nothing runs, so we see an
+  `ImportError` and not 9 separate failures.
+- `main` exists but takes no argument yet, so `main([path])` would also break.
+  We cannot see that yet, because Python stops at the first problem.
+
+## 2026-12-03: `tests/check.py` after adding `format_report` and `main(argv)`
+
+**Command run:** `uv run pytest tests/check.py`
+
+**My prediction:** All 9 will pass because the functions will work correctly.
+
+**Actual result:** `9 passed in 0.15s`. Ruff check and format passed, and
+pyright reported 0 errors. `uv run python -m mailroom` printed:
+
+```
+Total: 24
+sports-teams: 8
+first-responders: 8
+brands-local-business: 8
+```
+
+**Match?** Yes.
+
+**What I learned:**
+- Once both missing pieces existed (`format_report` and `main(argv)`), all 9
+  tests passed, and the real command agrees with the shell count we did by hand.
+- `format_report` builds text and `main` prints it. Keeping them apart is what
+  made the text easy to test.
