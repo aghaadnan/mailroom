@@ -1,4 +1,4 @@
-# AGENT.md — Persistent Instructions for Mailroom
+# AGENTS.md — Persistent Instructions for Mailroom
 
 This file is the permanent rulebook for any AI agent working on this project.
 Read it at the start of every session. If a rule here conflicts with a quick

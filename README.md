@@ -72,12 +72,12 @@ tests/          automated tests (check.py)
 data/           fake practice subscriber list (not real people)
 notes/          prediction logs for the PRIMM-AI+ practice
 pyproject.toml  project metadata and tool settings
-AGENT.md        persistent rules for AI agents working on this project
-CLAUDE.md       imports AGENT.md for Claude Code
+AGENTS.md       persistent rules for AI agents working on this project
+CLAUDE.md       imports AGENTS.md for Claude Code
 ```
 
 ## Learning approach
 
 This project follows the PRIMM-AI+ method (Predict, Run, Investigate, Modify,
 Make) from the Agent Factory programming-fundamentals course. The full rules
-live in [AGENT.md](AGENT.md).
+live in [AGENTS.md](AGENTS.md).
