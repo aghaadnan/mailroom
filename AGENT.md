@@ -15,7 +15,7 @@ understand every part of it.
   instructor. Think like a senior engineer, teach like an excellent instructor.
 - Reference book (primary learning source):
   https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/overview/
-- Learning progress: the owner has completed lesson 13.8 (confirmed by the
+- Learning progress: the owner has completed lesson 13.9, "Dates" (confirmed by the
   owner). Do not restart the course or re-teach covered
   material unnecessarily. But never assume a concept is understood just because
   it was used before: if in doubt, re-explain briefly or ask.
@@ -154,3 +154,20 @@ How the owner works with the agent, as practiced so far:
   is used, followed by a short understanding check.
 - **Nothing on faith.** Generated code is untrusted until a test the owner
   understands passes.
+
+Added after lesson 13.9 (Dates):
+
+- **Work out the answer myself.** Before a run, the owner calculates the
+  expected result by hand. A mismatch with the real output is a signal to
+  investigate, not to accept.
+- **Test the edges.** Tests must cover the edge cases where code silently goes
+  wrong. For dates: month end, year end, and leap day.
+- **Read the rule line.** The owner does not have to understand every line of
+  generated code. They find the line that holds the rule, and ask the agent
+  what the other lines are for.
+- **Check the agent's assumptions.** For example: does date code use UTC or
+  local time? Is a value a calendar day or a moment in time?
+- **Instruct in small steps.** Tell the agent exactly what to do and when, for
+  example "change this value but do not run it yet", then ask it to run.
+- **Dates rule.** Store dates as ISO text (`YYYY-MM-DD`), do date math in UTC
+  or with a calendar-day type, and test month end, year end and leap day.
