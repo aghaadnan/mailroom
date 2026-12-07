@@ -28,10 +28,24 @@ def format_report(rows: list[dict[str, str]]) -> str:
     return "\n".join(lines)
 
 
-def joined_in_last_30_days(
-    rows: list[dict[str, str]], run_date: date
+def joined_in_last_days(
+    rows: list[dict[str, str]], run_date: date, days: int
 ) -> list[dict[str, str]]:
-    """Return the rows that joined on or after the cutoff day (run date - 30 days)."""
-    cutoff = run_date - timedelta(days=30)
+    """Return the rows that joined on or after the cutoff day (run date - days).
+
+    The run date is passed in. This function never reads today's date.
+    """
+    cutoff = run_date - timedelta(days=days)
     # The rule line: the cutoff day itself counts, so >= and not >.
     return [row for row in rows if date.fromisoformat(row["joined_on"]) >= cutoff]
+
+
+def format_recent(rows: list[dict[str, str]]) -> str:
+    """Return one 'YYYY-MM-DD First Last' line per row, oldest first, then the total.
+
+    ISO dates sort correctly as plain text, so no conversion is needed to sort.
+    """
+    ordered = sorted(rows, key=lambda row: row["joined_on"])
+    lines = [f"{r['joined_on']} {r['first_name']} {r['last_name']}" for r in ordered]
+    lines.append(f"Total: {len(rows)}")
+    return "\n".join(lines)

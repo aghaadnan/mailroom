@@ -10,10 +10,9 @@ programming fundamentals and professional software engineering practices.
 > **Status:** early development. Mailroom can read a subscriber CSV file and
 > print a count report. Checking an issue has started: a tested function
 > (`check_issue` in `src/mailroom/issue.py`) reports an empty or
-> whitespace-only subject or body, but no command uses it yet. A tested
-> function (`joined_in_last_30_days` in `src/mailroom/subscribers.py`) finds
-> subscribers who joined on or after the run date minus 30 days, but no
-> command uses it yet. Sending is not built yet.
+> whitespace-only subject or body, but no command uses it yet. Two date
+> commands work: `subscribers --since-days N` lists who joined recently, and
+> `next-send` prints the next send date. Sending is not built yet.
 > The features above are the goal; this README will be updated as each one is
 > built.
 
@@ -57,6 +56,41 @@ To count a different CSV file, pass its path. The file needs a `group` column:
 uv run python -m mailroom path\to\other.csv
 ```
 
+### Recent subscribers
+
+List who joined in the last N days. The cutoff day (run date minus N days)
+counts. Use `--file` to read a different CSV (it needs `first_name`,
+`last_name` and `joined_on` columns):
+
+```powershell
+uv run python -m mailroom subscribers --since-days 30 --run-date 2026-11-20
+```
+
+```
+2026-10-22 Dana Whitfield
+2026-10-23 Isaac Delgado
+2026-10-24 Luis Ferreira
+2026-10-26 Walter Dunbar
+2026-10-27 Tamara Voss
+2026-10-28 Alicia Brandt
+Total: 6
+```
+
+### Next send date
+
+An issue goes out on the first Monday of the month after the run date:
+
+```powershell
+uv run python -m mailroom next-send --run-date 2026-11-20
+```
+
+```
+2026-12-07
+```
+
+`--run-date` is optional on both commands. Without it, Mailroom uses today's
+date in UTC. Dates are written as `YYYY-MM-DD`.
+
 ## Development
 
 | Task | Command |
@@ -70,7 +104,7 @@ uv run python -m mailroom path\to\other.csv
 
 ```
 src/mailroom/   the application code
-tests/          automated tests (test_check.py)
+tests/          automated tests (test_check.py, test_dates.py)
 data/           fake practice subscriber list (not real people)
 notes/          prediction logs for the PRIMM-AI+ practice
 pyproject.toml  project metadata and tool settings

@@ -99,6 +99,12 @@ Work in small, reviewable steps. Never build the whole app in one operation.
 - Follow Python best practices: type hints, small functions, clear names,
   docstrings where they help.
 - Write readable, maintainable, testable code.
+- **Never read today's date inside the logic. Pass the run date in.**
+  Functions that need a date take it as an argument (`run_date: date`).
+  Only the command line (`today_utc()` in `src/mailroom/__init__.py`) may
+  read today's date, and every command accepts `--run-date YYYY-MM-DD` so a
+  run can be repeated for any day. This keeps tests independent of the day
+  they are run.
 - Keep documentation (`README.md`, this file) updated as the project evolves.
   Documentation must match the actual implementation.
 
@@ -171,3 +177,4 @@ Added after lesson 13.9 (Dates):
   example "change this value but do not run it yet", then ask it to run.
 - **Dates rule.** Store dates as ISO text (`YYYY-MM-DD`), do date math in UTC
   or with a calendar-day type, and test month end, year end and leap day.
+  Never read today's date inside the logic: pass the run date in.

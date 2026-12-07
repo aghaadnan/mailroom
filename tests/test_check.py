@@ -14,7 +14,7 @@ from mailroom.issue import check_issue
 from mailroom.subscribers import (
     count_by_group,
     format_report,
-    joined_in_last_30_days,
+    joined_in_last_days,
     read_subscribers,
 )
 
@@ -108,7 +108,7 @@ def test_whitespace_only_subject_counts_as_empty() -> None:
     assert check_issue("   ", "Welcome to the newsletter.") == ["Subject is empty"]
 
 
-def test_joined_in_last_30_days_includes_the_cutoff_day() -> None:
+def test_joined_in_last_days_includes_the_cutoff_day() -> None:
     """Run date 20 Nov 2026. 30 days back is 21 Oct, and that day counts.
 
     A (20 Oct) is one day too early. B (21 Oct) is exactly on the cutoff.
@@ -119,11 +119,11 @@ def test_joined_in_last_30_days_includes_the_cutoff_day() -> None:
         {"first_name": "B", "joined_on": "2026-10-21"},
         {"first_name": "C", "joined_on": "2026-10-22"},
     ]
-    recent = joined_in_last_30_days(rows, date(2026, 11, 20))
+    recent = joined_in_last_days(rows, date(2026, 11, 20), days=30)
     assert [row["first_name"] for row in recent] == ["B", "C"]
 
 
-def test_joined_in_last_30_days_handles_leap_year() -> None:
+def test_joined_in_last_days_handles_leap_year() -> None:
     """Same run date (1 March), different cutoff, because of February's length.
 
     2027: February has 28 days, so the cutoff is 30 Jan 2027.
@@ -136,7 +136,7 @@ def test_joined_in_last_30_days_handles_leap_year() -> None:
         {"first_name": "Out2028", "joined_on": "2028-01-30"},
         {"first_name": "In2028", "joined_on": "2028-01-31"},
     ]
-    recent_2027 = joined_in_last_30_days(rows[:2], date(2027, 3, 1))
-    recent_2028 = joined_in_last_30_days(rows[2:], date(2028, 3, 1))
+    recent_2027 = joined_in_last_days(rows[:2], date(2027, 3, 1), days=30)
+    recent_2028 = joined_in_last_days(rows[2:], date(2028, 3, 1), days=30)
     assert [row["first_name"] for row in recent_2027] == ["In2027"]
     assert [row["first_name"] for row in recent_2028] == ["In2028"]
