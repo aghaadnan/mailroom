@@ -256,3 +256,73 @@ That was wrong.)
   problem at once".
 - This is the first real *failure* (an `assert` that was false) instead of an
   import *error*. pytest shows what it got and what it expected.
+
+## 2026-12-07: Boundary test for "joined in the last 30 days"
+
+**Decision:** run date 20 November 2026. Someone who joined exactly 30 days
+earlier (21 October) counts. Rule: `joined_on >= run_date - 30 days`.
+
+**Test rows:** A joined 20 October, B joined 21 October, C joined 22 October.
+
+**Prediction 1 (which test rows are in the last 30 days?):** B and C.
+
+**Prediction 2 (what will `uv run pytest` show before the code exists?):**
+pytest will give import error.
+
+**Extra prediction (real `data/subscribers.csv`, run date 20 November 2026):**
+Alicia Tamara and Walter from last 30 days.
+
+**Command run:** `uv run pytest tests/check.py` (test written, code not yet)
+
+**Actual result (prediction 2):**
+
+```
+E   ImportError: cannot import name 'joined_in_last_30_days' from 'mailroom.subscribers'
+1 error in 0.33s
+```
+
+**Match? (prediction 2)** Yes. It is `ImportError` (the file `subscribers.py`
+exists but the name is missing), not `ModuleNotFoundError`. No test ran, not
+even the 14 old ones, because the import at the top of the file failed.
+
+**After writing `joined_in_last_30_days`:** `15 passed in 0.14s`. Ruff
+check and format passed, pyright reported 0 errors.
+
+**Match? (prediction 1)** Yes. The test expects B and C, and it passes.
+
+**Actual result (extra prediction, real file, run date 20 November 2026):**
+
+```
+2026-10-22 Dana Whitfield
+2026-10-23 Isaac Delgado
+2026-10-24 Luis Ferreira
+2026-10-26 Walter Dunbar
+2026-10-27 Tamara Voss
+2026-10-28 Alicia Brandt
+Total: 6
+```
+
+**Match? (extra prediction)** Partly. Alicia, Tamara and Walter are in, but
+so are Dana, Isaac and Luis. The prediction found 3 of the 6.
+
+**What I learned:** (for me to fill in)
+
+## 2026-12-07: Leap year: cutoff day for run date 1 March
+
+**Understanding check (2028, leap year):** I said the cutoff for run date
+1 March 2028 is 31 Jan 2028. Checked with Python:
+`date(2028, 3, 1) - timedelta(days=30)` gives `2028-01-31`. **Match.**
+
+**My prediction (2027, not a leap year):** 30 Jan 2027
+
+**Command run:** `uv run pytest tests/check.py`, with a new test
+`test_joined_in_last_30_days_handles_leap_year`. The test was written from my
+predicted cutoffs: a row on the cutoff is in, a row the day before is out.
+
+**Actual result:** `16 passed in 0.10s`. Ruff check and format passed,
+pyright reported 0 errors.
+
+**Match?** Yes. 30 Jan 2027 is in and 29 Jan 2027 is out, so the cutoff is
+30 Jan 2027.
+
+**What I learned:** (for me to fill in)

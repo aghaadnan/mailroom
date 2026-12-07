@@ -10,8 +10,10 @@ programming fundamentals and professional software engineering practices.
 > **Status:** early development. Mailroom can read a subscriber CSV file and
 > print a count report. Checking an issue has started: a tested function
 > (`check_issue` in `src/mailroom/issue.py`) reports an empty or
-> whitespace-only subject or body, but no command uses it yet. Sending is not
-> built yet.
+> whitespace-only subject or body, but no command uses it yet. A tested
+> function (`joined_in_last_30_days` in `src/mailroom/subscribers.py`) finds
+> subscribers who joined on or after the run date minus 30 days, but no
+> command uses it yet. Sending is not built yet.
 > The features above are the goal; this README will be updated as each one is
 > built.
 

@@ -1,6 +1,7 @@
 """Read the subscriber list from a CSV file."""
 
 import csv
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -25,3 +26,12 @@ def format_report(rows: list[dict[str, str]]) -> str:
     for group, count in count_by_group(rows).items():
         lines.append(f"{group}: {count}")
     return "\n".join(lines)
+
+
+def joined_in_last_30_days(
+    rows: list[dict[str, str]], run_date: date
+) -> list[dict[str, str]]:
+    """Return the rows that joined on or after the cutoff day (run date - 30 days)."""
+    cutoff = run_date - timedelta(days=30)
+    # The rule line: the cutoff day itself counts, so >= and not >.
+    return [row for row in rows if date.fromisoformat(row["joined_on"]) >= cutoff]
