@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from mailroom import main
+from mailroom.issue import check_issue
 from mailroom.subscribers import count_by_group, format_report, read_subscribers
 
 # tests/check.py -> parent is tests/ -> parent again is the project root
@@ -76,3 +77,26 @@ def test_main_prints_the_report_for_the_given_file(
     printed = capsys.readouterr().out
     assert "Total: 24" in printed
     assert "sports-teams: 8" in printed
+
+
+def test_valid_issue_has_no_problems() -> None:
+    """A subject and body with real text give an empty list of problems."""
+    assert check_issue("October news", "Welcome to the newsletter.") == []
+
+
+def test_empty_subject_is_a_problem() -> None:
+    assert check_issue("", "Welcome to the newsletter.") == ["Subject is empty"]
+
+
+def test_empty_body_is_a_problem() -> None:
+    assert check_issue("October news", "") == ["Body is empty"]
+
+
+def test_both_empty_gives_both_problems() -> None:
+    """Report every problem at once, subject first."""
+    assert check_issue("", "") == ["Subject is empty", "Body is empty"]
+
+
+def test_whitespace_only_subject_counts_as_empty() -> None:
+    """Only spaces looks empty to a reader, so it counts as empty."""
+    assert check_issue("   ", "Welcome to the newsletter.") == ["Subject is empty"]
