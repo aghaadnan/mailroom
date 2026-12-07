@@ -8,7 +8,10 @@ It is also a Python project built step by step as a hands-on way to learn
 programming fundamentals and professional software engineering practices.
 
 > **Status:** early development. Mailroom can read a subscriber CSV file and
-> print a count report. Checking an issue and sending it are not built yet.
+> print a count report. Checking an issue has started: a tested function
+> (`check_issue` in `src/mailroom/issue.py`) reports an empty or
+> whitespace-only subject or body, but no command uses it yet. Sending is not
+> built yet.
 > The features above are the goal; this README will be updated as each one is
 > built.
 

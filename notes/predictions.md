@@ -183,3 +183,76 @@ brands-local-business: 8
   tests passed, and the real command agrees with the shell count we did by hand.
 - `format_report` builds text and `main` prints it. Keeping them apart is what
   made the text easy to test.
+
+## 2026-12-07: `tests/check.py` with `check_issue` tests, before implementation
+
+**Command run:** `uv run pytest tests/check.py`
+
+**My prediction:** The 9 old tests will pass and the 5 new tests will fail.
+
+**Actual result:**
+
+```
+ERROR collecting tests/check.py
+tests\check.py:12: in <module>
+    from mailroom.issue import check_issue
+E   ModuleNotFoundError: No module named 'mailroom.issue'
+1 error in 0.48s
+```
+
+**Match?** No. No test ran at all: not the 9 old ones, not the 5 new ones.
+
+**What I learned:**
+- All the tests live in one file, and the imports at the top of that file run
+  before any test. If one import breaks, the whole file fails to load, so the
+  old tests are blocked too, even though their code is fine.
+- This time it is `ModuleNotFoundError` (the whole file `mailroom/issue.py` is
+  missing), not `ImportError` (a file that exists but lacks a name).
+
+## 2026-12-07: `tests/check.py` after adding `check_issue` in `issue.py`
+
+**Command run:** `uv run pytest tests/check.py`
+
+**My prediction:** 9 will pass and the 5 new tests will fail.
+
+**Actual result:** `14 passed in 0.21s`. Ruff check and format passed (the
+import-order warning disappeared once `issue.py` existed), and pyright
+reported 0 errors.
+
+**Match?** Partly. The 9 old tests passed as predicted, but the 5 new tests
+passed too.
+
+**What I learned:**
+- Once `issue.py` existed, the import worked, so every test could run. The new
+  tests only fail if `check_issue` gives a wrong answer, and it gave the right
+  one for all 5 cases.
+- `subject.strip()` removes spaces from both ends. `"   ".strip()` gives `""`,
+  and `not ""` is `True`, so whitespace-only text counts as empty.
+
+## 2026-12-07: Modify step: second `if` changed to `elif` in `check_issue`
+
+**Command run:** `uv run pytest tests/check.py`
+
+**My prediction:** Only `test_both_empty_gives_both_problems` will fail.
+
+**Actual result:**
+
+```
+E       AssertionError: assert ['Subject is empty'] == ['Subject is ...ody is empty']
+FAILED tests/check.py::test_both_empty_gives_both_problems
+1 failed, 13 passed in 0.51s
+```
+
+After changing `elif` back to `if`: 14 passed.
+
+**Match?** Yes. (My first guess, before thinking it through, was three tests.
+That was wrong.)
+
+**What I learned:**
+- `elif` only runs when the `if` above it was false. With `elif`, an empty
+  subject means the body is never checked.
+- It only matters when the subject is empty AND the body is empty, so only one
+  test catches it. That test exists because we asked for "report every
+  problem at once".
+- This is the first real *failure* (an `assert` that was false) instead of an
+  import *error*. pytest shows what it got and what it expected.
