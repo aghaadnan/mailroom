@@ -61,7 +61,7 @@ uv run python -m mailroom path\to\other.csv
 
 | Task | Command |
 |---|---|
-| Run tests | `uv run pytest tests/check.py` |
+| Run tests | `uv run pytest` |
 | Check style and likely bugs | `uv run ruff check` |
 | Format code | `uv run ruff format` |
 | Check types | `uv run pyright` |
@@ -70,7 +70,7 @@ uv run python -m mailroom path\to\other.csv
 
 ```
 src/mailroom/   the application code
-tests/          automated tests (check.py)
+tests/          automated tests (test_check.py)
 data/           fake practice subscriber list (not real people)
 notes/          prediction logs for the PRIMM-AI+ practice
 pyproject.toml  project metadata and tool settings
