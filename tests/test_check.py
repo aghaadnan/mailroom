@@ -1,7 +1,7 @@
-"""Tests for reading data/subscribers.csv.
+"""Tests for the subscriber report, the issue check, and recent subscribers.
 
-Written BEFORE the code they test (Test-Driven Generation).
-`read_subscribers` does not exist yet, so these tests are expected to fail.
+Written BEFORE the code they test (Test-Driven Generation): each test was
+seen to fail first, and the code was written afterwards to make it pass.
 """
 
 from datetime import date
@@ -18,7 +18,7 @@ from mailroom.subscribers import (
     read_subscribers,
 )
 
-# tests/check.py -> parent is tests/ -> parent again is the project root
+# tests/test_check.py -> parent is tests/ -> parent again is the project root
 DATA_FILE = Path(__file__).parent.parent / "data" / "subscribers.csv"
 
 
