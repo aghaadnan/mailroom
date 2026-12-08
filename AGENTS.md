@@ -224,3 +224,12 @@ Added after lesson 13.11 (Tests first: the TDG loop):
 - **Green means only what was named.** Passing tests prove the code is right
   for the cases the owner chose, and nothing more. Before accepting code,
   also read the lines that carry a rule.
+- **One test per behavior.** Do not bundle several behaviors into one test
+  function. pytest stops a test at its first failing assert, so the asserts
+  after it never run and their results are hidden. Separate tests show every
+  failure at once, and each test's name says which behavior broke (for example
+  `test_empty_subject_is_a_problem FAILED`).
+- **Every test must catch its own mistake.** For each test, name a wrong
+  version of the code that this test would fail and every other test would
+  pass. Example: `if subject == "":` passes the empty-subject test but fails
+  the whitespace-only test. If no such mistake exists, the test adds nothing.
