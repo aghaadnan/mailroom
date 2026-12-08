@@ -326,3 +326,24 @@ pyright reported 0 errors.
 30 Jan 2027.
 
 **What I learned:** (for me to fill in)
+
+## 2026-12-08: How many characters `check_subject` counts
+
+**Question:** If the first line is `Subject:    Hello   ` (spaces before and
+after), how many characters does `check_subject` count?
+
+**My prediction:** 20 characters
+
+**Command run:**
+`uv run python -c "print(len('Subject:    Hello   '), len('Subject:    Hello   '.removeprefix('Subject:').strip()))"`
+
+**Actual result:** `20 5`. The whole line is 20 characters, but
+`check_subject` counts 5.
+
+**Match?** No. I counted the whole line. The code first cuts off
+`Subject:` with `removeprefix`, which leaves `"    Hello   "`, then removes
+the spaces at both ends with `.strip()`, which leaves `"Hello"`. So it counts
+5. This is the same `.strip()` that makes a subject of only spaces count as
+empty.
+
+**What I learned:** (for me to fill in)
