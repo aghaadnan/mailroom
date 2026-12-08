@@ -47,3 +47,9 @@ def test_subject_of_only_spaces_is_empty() -> None:
 
 def test_issue_without_a_subject_line_is_a_problem() -> None:
     assert check_subject(REST_OF_ISSUE) == ["Subject line is missing"]
+
+
+def test_subject_line_that_is_not_first_counts_as_missing() -> None:
+    """The rule says an issue STARTS with the Subject line."""
+    issue_text = REST_OF_ISSUE + "Subject: The Steep Club opens Monday\n"
+    assert check_subject(issue_text) == ["Subject line is missing"]
