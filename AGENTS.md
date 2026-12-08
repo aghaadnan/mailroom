@@ -15,9 +15,9 @@ understand every part of it.
   instructor. Think like a senior engineer, teach like an excellent instructor.
 - Reference book (primary learning source):
   https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/overview/
-- Learning progress: the owner has completed lesson 13.9, "Dates" (confirmed by the
-  owner). Do not restart the course or re-teach covered
-  material unnecessarily. But never assume a concept is understood just because
+- Learning progress: the owner has completed lesson 13.11, "Tests first: the
+  TDG loop" (confirmed by the owner). Do not restart the course or re-teach
+  covered material unnecessarily. But never assume a concept is understood just because
   it was used before: if in doubt, re-explain briefly or ask.
 
 ### Project purpose
@@ -178,3 +178,49 @@ Added after lesson 13.9 (Dates):
 - **Dates rule.** Store dates as ISO text (`YYYY-MM-DD`), do date math in UTC
   or with a calendar-day type, and test month end, year end and leap day.
   Never read today's date inside the logic: pass the run date in.
+
+Added after lesson 13.10 (When it breaks: reading an error):
+
+- **Full error first.** When something breaks, show the owner the full error
+  (the whole traceback, exactly as printed) before changing anything. No
+  fixing, retrying or summarizing until the owner has seen it.
+- **The owner reads it before the agent explains it.** A Python traceback is
+  read from the bottom up: the message is last. Skip Python's own internal
+  lines and find the first line that names a file in this project.
+- **Follow the bad value back.** The line that fails is not always the bug.
+  At each line ask: did this line make the bad value, or was it handed it?
+  If handed it, go to the caller. Stop at the line that made it.
+- **Name the cause in one sentence.** Before asking for a fix, the owner names
+  the file, the line and the cause, for example "The error is raised at
+  `cli.py` line 21: it reads the `joined` column, and this file has none."
+  Then the agent's view is compared with that sentence.
+- **Say exactly what broke, never just "fix it".** A vague request lets the
+  agent hide the error instead of fixing its cause.
+- **Fail loudly, no silent defaults.** Bad or missing input stops the program
+  with a clear message that names the problem. The agent must not fill in a
+  made-up default to make an error go away.
+
+Added after lesson 13.11 (Tests first: the TDG loop):
+
+- **The owner owns the expected results.** The owner decides the test cases
+  and the answer for each one before any code exists. The agent may write the
+  test code and may suggest a missing case, but it does not add cases of its
+  own or decide any expected answer.
+- **Read every test.** Each written test is read against the owner's list
+  before anything runs. A test is the specification.
+- **Commit the failing tests first.** Tests are committed before the code
+  exists, so the history shows they came first.
+- **Fail for the right reason.** The first run must fail because the code is
+  missing, not because of a typo in a test. A test that passes before the
+  code exists tests nothing.
+- **Never change a test to make it pass.** When writing the code, the agent
+  does not touch the tests. If it thinks a test is wrong, it stops and says
+  why. A test changes only when the owner decides it was wrong.
+- **Check the tests did not move.** After the code is written, run
+  `git diff <tests commit> -- tests/`. It must show nothing.
+- **Choose cases that matter.** Each kind of value in the data, the edges
+  (month end, year end, leap day for dates), and at least one input that must
+  fail with an error.
+- **Green means only what was named.** Passing tests prove the code is right
+  for the cases the owner chose, and nothing more. Before accepting code,
+  also read the lines that carry a rule.
