@@ -7,21 +7,24 @@ SUBJECT_MAX_LENGTH = 50
 def check_subject(issue_text: str) -> list[str]:
     """Return the problems with the issue's Subject line. Empty means it is OK.
 
-    The subject is the text after `Subject:` on the first line that starts
-    with it. Surrounding spaces are not counted, so only spaces means empty.
+    An issue must start with the Subject line, so only the first line is
+    read. A `Subject:` line further down counts as missing. The subject is
+    the text after `Subject:`. Surrounding spaces are not counted, so only
+    spaces means empty.
     """
-    for line in issue_text.splitlines():
-        if line.startswith(SUBJECT_PREFIX):
-            subject = line.removeprefix(SUBJECT_PREFIX).strip()
-            if not subject:
-                return ["Subject is empty"]
-            if len(subject) > SUBJECT_MAX_LENGTH:
-                return [
-                    f"Subject is too long: {len(subject)} characters, "
-                    f"the limit is {SUBJECT_MAX_LENGTH}"
-                ]
-            return []
-    return ["Subject line is missing"]
+    lines = issue_text.splitlines()
+    first_line = lines[0] if lines else ""
+    if not first_line.startswith(SUBJECT_PREFIX):
+        return ["Subject line is missing"]
+    subject = first_line.removeprefix(SUBJECT_PREFIX).strip()
+    if not subject:
+        return ["Subject is empty"]
+    if len(subject) > SUBJECT_MAX_LENGTH:
+        return [
+            f"Subject is too long: {len(subject)} characters, "
+            f"the limit is {SUBJECT_MAX_LENGTH}"
+        ]
+    return []
 
 
 def check_issue(subject: str, body: str) -> list[str]:
