@@ -202,6 +202,9 @@ Added after lesson 13.10 (When it breaks: reading an error):
 
 Added after lesson 13.11 (Tests first: the TDG loop):
 
+- **I decide the test cases and their answers. Never change an expected
+  answer to make a test pass.** If the agent thinks an answer is wrong, it
+  stops and says why, and the owner decides.
 - **The owner owns the expected results.** The owner decides the test cases
   and the answer for each one before any code exists. The agent may write the
   test code and may suggest a missing case, but it does not add cases of its
